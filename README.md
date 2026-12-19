@@ -85,6 +85,14 @@ Step 5 → ✨ AR Gallery appears floating on the marker!
          → Use Prev / Next to browse, or switch to Gallery Mode
 ```
 
+> Camera access needs a secure context. Use the HTTPS GitHub Pages
+> link on your phone, or localhost on a computer. Opening
+> index.html as a local file, or over plain HTTP, will block the
+> camera. To test a fork locally on a computer, run
+> `python3 -m http.server 8000` in the repo folder and open
+> http://localhost:8000/ . For phone testing, deploy to GitHub
+> Pages so the page loads over HTTPS.
+
 ---
 
 ## 🖼️ Features
@@ -116,6 +124,7 @@ Step 5 → ✨ AR Gallery appears floating on the marker!
 |:---|:---:|:---|
 | **[A-Frame](https://aframe.io/)** | 1.3 | WebXR / 3D scene framework — renders the AR world |
 | **[AR.js](https://ar-js-org.github.io/AR.js-Docs/)** | Latest | Marker-based AR tracking in the browser |
+| **aframe-look-at-component** | 0.8.0 | Keeps every photo facing the camera |
 | **HTML5 / JavaScript** | — | App logic, gallery navigation, image management |
 | **GitHub Pages** | — | Zero-cost live hosting |
 
@@ -143,7 +152,7 @@ ar-photo/
 
 ## ➕ Add Your Own Photos
 
-Customizing the gallery takes **4 simple steps:**
+Customizing the gallery takes **5 simple steps:**
 
 **Step 1** — Drop your image into `images/`:
 ```
@@ -158,19 +167,27 @@ images/your-photo.jpg
 </a-assets>
 ```
 
-**Step 3** — Add it to the gallery ring:
+**Step 3** - Add it to the gallery ring. Keep look-at so the photo
+always faces the camera, and spread the X positions out again so
+the fan stays even:
+
 ```html
 <a-entity id="galleryRing">
   <!-- existing images... -->
-  <a-image src="#img5" position="0 0 -1" width="0.8" height="0.6"></a-image>
+  <a-image src="#img5" position="3.7 0 0.7" scale="1.6 1.6 1.6" look-at="[camera]"></a-image>
 </a-entity>
 ```
 
-**Step 4** — Update the JavaScript arrays:
+**Step 4** - Update the JavaScript arrays. IDs need the leading
+hash, exactly as in the current code:
+
 ```javascript
-const IMAGE_IDS   = ['img1', 'img2', 'img3', 'img4', 'img5'];
-const IMAGE_NAMES = ['Personal', 'Mountain Lake', 'Abstract Art', 'Cyberpunk', 'Your Photo'];
+const IMAGE_IDS   = ['#img0', '#img1', '#img2', '#img3', '#img4', '#img5'];
+const IMAGE_NAMES = ['Your Photo', 'Mountain Lake', 'Abstract Art', 'Cyberpunk City', 'Architecture', 'Your New Photo'];
 ```
+
+**Step 5** - Search index.html for "all 5 photos" and update the
+count in that toast text to match your new total.
 
 Done! ✅ Refresh — your photo is now in the AR gallery.
 
